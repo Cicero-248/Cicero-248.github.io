@@ -33,6 +33,63 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Use the site favicon on every HTML page
+        working-directory: ./Folio-Roma-GitHub-Pages-Vergil
+        shell: python
+        run: |
+          from hashlib import sha256
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          # Only change the runner's copy. Replacing favicon.ico updates the URL.
+          version = sha256(Path("favicon.ico").read_bytes()).hexdigest()[:12]
+          icon = f'<link rel="icon" type="image/x-icon" href="/favicon.ico?v={version}">'
+
+          class Page(HTMLParser):
+              def __init__(self, html):
+                  super().__init__()
+                  self.lines = html.split("\n")
+                  self.insert_at = 0
+                  self.old_icons = []
+                  self.feed(html)
+                  self.close()
+
+              def tag_start(self):
+                  line, col = self.getpos()
+                  return sum(len(s) + 1 for s in self.lines[:line-1]) + col
+
+              def handle_decl(self, decl):
+                  if decl.lower().startswith("doctype"):
+                      self.insert_at = self.tag_start() + len(decl) + 3
+
+              def handle_starttag(self, tag, attrs):
+                  if tag in ("html", "head"):
+                      self.insert_at = self.tag_start() + len(self.get_starttag_text())
+                  elif tag == "link":
+                      rel = dict(attrs).get("rel") or ""
+                      if "icon" in rel.lower().split():
+                          start = self.tag_start()
+                          self.old_icons.append((start, start + len(self.get_starttag_text())))
+
+              def render(self, html):
+                  pos = self.insert_at
+                  for start, end in reversed(self.old_icons):
+                      html = html[:start] + html[end:]
+                      if end <= pos:
+                          pos -= end - start
+                  return html[:pos] + icon + html[pos:]
+
+          count = 0
+          for path in Path(".").rglob("*"):
+              if path.suffix.lower() not in (".html", ".htm") or not path.is_file() or path.is_symlink():
+                  continue
+              html = path.read_bytes().decode("utf-8")
+              result = Page(html).render(html)
+              if result != html:
+                  path.write_bytes(result.encode("utf-8"))
+              count += 1
+          print(f"Applied favicon {version} to {count} HTML files.")
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
