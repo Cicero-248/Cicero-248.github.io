@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>总目 · 个人主页</title><link rel="stylesheet" href="../assets/page.css"></head>
+<body><header class="top" id="top"><div class="frame mast"><a href="../index.html" aria-label="个人主页，首页" class="brand">首页</a><span class="year" lang="la">ANNO MMXXVI</span><nav aria-label="全站导航"><a href="../archive/index.html" aria-current="page">总目</a></nav></div></header><script>(function showYear(calendar, numerals) {
+  const label = document.querySelector('header .year');
+  if (!label) return;
+  let timer;
+  function refresh() {
+    clearTimeout(timer);
+    const {year, untilJanuary} = calendar(Date.now());
+    label.textContent = 'ANNO ' + numerals(year);
+    // A year exceeds the maximum browser timer interval. Check daily at most,
+    // then schedule the final tick for January 1, 00:00 Beijing time.
+    timer = setTimeout(refresh, Math.min(untilJanuary, 86400000));
+  }
+  refresh();
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('focus', refresh);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
+})(function beijingYear(ms) {
+  const local = ms + 8 * 60 * 60 * 1000;
+  const year = new Date(local).getUTCFullYear();
+  return {year, untilJanuary: Date.UTC(year + 1, 0, 1) - local};
+},function roman(n){
+  if(!Number.isInteger(n)||n<1||n>3999) return String(n);
+  let s='';
+  for(const [value,glyph] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]){
+    while(n>=value){s+=glyph;n-=value;}
+  }
+  return s;
+});</script><main class="archive reader"><h1>总目</h1><section><h2><a href="../research/index.html">I.　科研经历<span class="latin" lang="la">STUDIA</span></a></h2></section><section><h2><a href="../projects/index.html">II.　项目<span class="latin" lang="la">OPERA</span></a></h2></section><section><h2><a href="../articles/index.html">III.　文章<span class="latin" lang="la">SCRIPTA</span></a></h2></section></main><footer class="reader"><a href="../index.html">个人主页</a><a href="#top">页首</a></footer></body></html>

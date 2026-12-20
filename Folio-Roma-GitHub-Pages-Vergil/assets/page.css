@@ -1,0 +1,181 @@
+@font-face{font-family:Book;src:url(EBGaramond-Regular.otf);font-display:swap}
+@font-face{font-family:Book;src:url(EBGaramond-Italic.otf);font-style:italic;font-display:swap}
+@font-face{font-family:MathBook;src:url(LibertinusMath-Regular.otf);font-display:swap}
+@font-face{font-family:Forum;src:url(Forum-Regular.otf);font-display:swap}
+
+:root{
+  --paper:#f8f6ef; --ink:#29221f; --wine:#3c1c29; --red:#802e24; --light:#d6bfaf;
+  --muted:#67584d; --line:#c3b3a2; --frame:1224px; --pad:clamp(24px,3vw,40px);
+  --song:"STSong","Songti SC","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;
+  --title:Book,"STZhongsong","Songti SC","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;
+  --book:Book,var(--song);
+  --prose:"Times New Roman",Times,var(--book);
+  --mono:Consolas,monospace;
+  font-family:var(--book); color:var(--ink); background:var(--paper);-webkit-text-size-adjust:100%
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,ul {margin:0}
+body {font-size:clamp(17px,1.58vw,19px);line-height:1.82;overflow-wrap:anywhere}
+main {font-family:var(--prose)}
+h4,h5,h6,.contents li>a {font-family:var(--title)}
+h1,h2,h3 {font:normal 1em/1.45 var(--title);text-wrap:balance}
+a {color:var(--wine);text-decoration:underline 1px #b59783;text-underline-offset:.24em;text-decoration-skip-ink:auto}
+a:hover,a:focus-visible {color:var(--red);text-decoration-color:currentColor}
+a {touch-action:manipulation}
+:focus-visible {outline:2px solid var(--red);outline-offset:4px}
+.frame {width:min(96%,var(--frame));margin-inline:auto}
+.reader {width:min(88%,680px);margin-inline:auto}
+.latin {font:normal .75em/1.25 Book,serif;letter-spacing:.15em;white-space:nowrap}
+time {font:normal .85em/1.6 var(--book);color:var(--muted);white-space:nowrap}
+.reading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 通栏、题铭和署名 */
+.top {background:var(--wine);color:var(--paper);border-bottom:4px solid var(--paper);box-shadow:0 6px var(--red);margin-bottom:6px}
+.mast {min-height:clamp(54px,4.9vw,64px);padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.mast a {display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:inherit}
+.mast a:is(:hover,:focus-visible),.mast a[aria-current]{text-decoration:underline 1px var(--light);text-underline-offset:.36em}
+.mast :focus-visible {outline-color:var(--paper)}
+.brand {justify-self:start;font:normal 24px/1 var(--title);letter-spacing:.04em}
+.year {font:normal 16px/1.3 Book,serif;letter-spacing:.125em;color:#ebc570}
+@media(min-width:900px){
+  .year {font-size:clamp(18px,1.56vw,20px);padding-inline-start:.125em}
+}
+/* 顶栏纪年。窄高光沿字面斜过，底色也能单独显示。 */
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  .year {
+    background-image:
+      linear-gradient(112deg,transparent 16%,rgba(255,246,191,.36) 33%,transparent 46%),
+      linear-gradient(178deg,#be9044 8%,#efc96e 30%,#fff1b5 41%,#e7ba59 48%,#c18e43 56%,#ebc46c 72%,#ffe8ac 90%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent
+  }
+}
+.year::selection {color:var(--wine);background:var(--paper)}
+@media (forced-colors:active) {
+  .year {background-image:none;color:CanvasText}
+}
+.mast nav {justify-self:end;display:flex;align-items:center;gap:17px;font-size:15px;letter-spacing:.08em}
+.mast nav span {color:var(--light)}
+.front {padding:clamp(18px,2.15vw,31px) 18px clamp(30px,3vw,40px);text-align:center}
+.inscription {width:min(100%,780px);margin-inline:auto;text-align:center}
+.stone {display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;
+  font:clamp(18px,2.15vw,24px)/1.55 Forum,Book,serif;--tracking:.112em;letter-spacing:var(--tracking);
+  color:var(--red);text-align:center}
+.stone > [lang="la"] {display:block;width:100%;min-width:0}
+/* 补偿末字右侧的字距，使每一行的字面中心对准标题。 */
+.carving {display:block;text-align:center;text-wrap:balance;padding-inline-start:var(--tracking)}
+.interpunct {display:inline-block;transform:scale(1.3);transform-origin:45% 50%}
+.front h1 {font-size:clamp(34px,5.3vw,68px);letter-spacing:.055em;word-spacing:.11em;text-transform:uppercase;
+  line-height:1.07;color:var(--wine);margin:5px auto 0;padding-left:.055em}
+.identity {margin:6px auto 0;max-width:36em;font-size:clamp(16px,1.65vw,19px);
+  letter-spacing:.105em;line-height:1.6;color:var(--ink);text-wrap:balance}
+
+/* 三栏共用上下两道横线。所有栏目按同一顺序从上到下排。 */
+.portico {border-top:6px solid var(--red);border-bottom:4px solid var(--red)}
+.columns {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.bay {padding:clamp(24px,2.5vw,32px) var(--pad) clamp(30px,2.9vw,40px)}
+.bay+.bay {border-left:1px solid var(--line)}
+.kicker {display:flex;align-items:baseline;gap:13px;font:normal 21px/1.12 Book,serif;
+  color:var(--red);letter-spacing:.025em}
+.kicker .latin {font-size:14px;letter-spacing:.155em}
+.chinese {display:block;color:var(--red);font-size:clamp(24px,2.22vw,28px);letter-spacing:.085em;
+  line-height:1.4;margin-top:4px}
+.bay h2 {margin-bottom:18px}
+.bay h2 a {display:inline-block;text-decoration:none}
+.bay h2 a:is(:hover,:focus-visible) .chinese {text-decoration:underline 1px currentColor;text-underline-offset:.2em}
+.bay h3,.selected {font:normal clamp(17px,1.62vw,20px)/1.55 var(--title)}
+.bay h3 a,.selected a{color:var(--ink)}
+.bay h3 a:is(:hover,:focus-visible),.selected a:is(:hover,:focus-visible){color:var(--red)}
+.bay p,.unlisted {font-size:clamp(16px,1.42vw,17.5px);line-height:1.8;margin-top:.63em}
+.unlisted {color:var(--muted)}
+.selected {list-style:none;padding:0}
+.selected li+li {margin-top:.55em}
+
+/* 两侧分别放章名和日期，中间保留约 34 字的行长。 */
+.journal {padding:clamp(32px,3.45vw,52px) var(--pad) 0;scroll-margin-top:12px}
+.journal:focus {outline:none}
+.spread {display:grid;grid-template-columns:1fr minmax(0, min(65%, 680px)) 1fr;align-items:baseline}
+.spread+.spread {margin-top:2.2em}
+.spread>* {grid-row:1;min-width:0}
+.spread>h2 {grid-column:1;font-size:1.23em;letter-spacing:.12em;color:var(--red);padding-right:.4em}
+.spread>time {grid-column:3;justify-self:end}
+.spread>.text {grid-column:2}
+.text p + p,article p + p {margin-top:.76em}
+.text p,article p {text-wrap:pretty}
+.text :is(h3,h4),article :is(h2,h3) {font-size:1.16em;color:var(--red);margin:1.7em 0 .6em}
+main.reader {margin-top:clamp(32px,5.6vw,76px);min-height:52vh}
+main.reader h1 {font-size:clamp(26px,3.3vw,36px);letter-spacing:.035em;color:var(--wine)}
+.trail {display:inline-block;color:var(--red);margin-bottom:1.1em;text-decoration:none;font-size:.95em}
+.trail .latin,.archive .latin {margin-left:1em}
+.trail:hover,.archive h2 a:hover {text-decoration:underline}
+.entry time {display:block;margin:.4em 0 2em}
+.archive section {margin-top:2em}
+.archive h2 a {color:var(--red);text-decoration:none;font-size:1.15em}
+.contents {list-style:none;padding:0;margin:1em 0 2.2em}
+.contents li {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1em 1em;
+  padding:.62em 0;border-bottom:1px solid var(--line)}
+math {font-family:MathBook,math}
+.display {margin:.9em 0;padding:.23em 0;max-width:100%;overflow-x:auto;font-size:1.09em}
+.display math {margin:auto;min-width:0;width:max-content}
+img {display:block;max-width:100%;height:auto;margin:1.3em auto}
+blockquote {margin:1.2em;color:var(--muted)}
+pre,code,kbd,samp {font:.82em/1.6 var(--mono)}
+pre :is(code,kbd,samp) {font:inherit}
+pre,table {display:block;overflow-x:auto;margin:1.15em auto}
+pre {background:#f0ece2;padding:1em}
+table {border-collapse:collapse;line-height:1.5}
+th,td {text-align:left;border-bottom:1px solid var(--line);padding:.4em .75em}
+footer {margin-top:3.4em;padding:1.25em 0 2em;border-top:1px solid var(--line);display:flex;
+  align-items:center;gap:.65em 1.3em;font-size:.86em;flex-wrap:wrap}
+footer.frame {width:min(calc(96% - 2 * var(--pad)),calc(var(--frame) - 2 * var(--pad)))}
+footer a {text-decoration:none;color:var(--muted)}
+footer a:first-child {margin-right:auto;font-variant-caps:small-caps;font-size:1.2em;letter-spacing:.05em}
+footer a:hover {text-decoration:underline}
+@media(max-width:899px) {
+  .frame{width:min(92%,740px)}
+  .columns {grid-template-columns:1fr}
+  .bay {display:grid;grid-template-columns:30% minmax(0,1fr);padding:24px 0;align-items:baseline}
+  .bay h2{grid-column:1;grid-row:1/3;margin:0}
+  .bay h3,.bay p,.selected{grid-column:2}
+  .bay+.bay{border-left:0;border-top:1px solid var(--line)}
+  .mast,.journal {padding-inline:0}
+  .spread {grid-template-columns:1fr auto;row-gap:.65em}
+  .spread>time{grid-column:2}
+  .spread>.text {grid-column:1/-1;grid-row:2}
+  footer.frame{width:min(92%,740px)}
+}
+@media(max-width:620px) {
+  .frame,footer.frame {width:calc(100% - 40px)}
+  .mast {min-height:49px}
+  .brand {font-size:19px}
+  .year {font-size:12px;letter-spacing:.075em}
+  .mast nav {gap:8px;font-size:14px;letter-spacing:.025em}
+  .front {padding:24px 12px 26px}
+  .front h1 {font-size:clamp(25px,7.95vw,43px);letter-spacing:.035em;margin-top:12px}
+  .identity {margin-top:8px;font-size:15px;letter-spacing:.03em}
+  .stone {font-size:clamp(15px,4.5vw,18px);line-height:1.55;--tracking:.08em}
+  .carving>span {display:block}
+  .carving>.joint {display:none}
+  .top {border-bottom-width:3px;box-shadow:0 4px var(--red);margin-bottom:4px}
+  .portico {border-width:4px 0 3px}
+  .bay {display:block;padding:20px 0 23px}
+  .bay h2 {margin-bottom:12px}
+  .bay h2 a {display:flex;align-items:baseline;gap:12px;width:fit-content}
+  .kicker {font-size:18px;gap:8px}
+  .kicker .latin {font-size:12px}
+  .chinese {font-size:22px;margin-top:0}
+  .bay p {margin-top:6px}
+  .display {font-size:1em}
+}
+@media(max-width:345px){.mast nav {gap:5px;font-size:13px}.year{font-size:11px}}
+.bay h2:only-child {margin-bottom:0}
+@media print {
+  :root{background:white}
+  body{font-size:12pt}
+  .top,footer {display:none}
+  .columns {display:block}
+  .bay{padding:1em 0;display:block;break-inside:avoid}
+  .portico{border-width:1pt}
+  main.reader{width:100%;margin:0}
+}
